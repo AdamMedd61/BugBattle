@@ -3,27 +3,11 @@ import type {
   SubmitSolutionResponse,
   TestCaseResult,
 } from '../types/challenge'
+import type { ChallengeTestCaseSpec } from '../types/multiplayer'
 
-interface LocalTestSpec {
-  id: string
-  name: string
-  args: [number[]]
-  expected: number
-}
-
-const FIND_MAX_TEST_CASES: LocalTestSpec[] = [
-  {
-    id: 'tc-1',
-    name: 'Test Case 1',
-    args: [[1, 3, 7, 2, 5]],
-    expected: 7,
-  },
-  {
-    id: 'tc-2',
-    name: 'Test Case 2',
-    args: [[10, 20, 5]],
-    expected: 20,
-  },
+const DEFAULT_FIND_MAX_CASES: ChallengeTestCaseSpec[] = [
+  { id: 'tc-1', name: 'Test Case 1', args: [[1, 3, 7, 2, 5]], expected: 7 },
+  { id: 'tc-2', name: 'Test Case 2', args: [[10, 20, 5]], expected: 20 },
   {
     id: 'tc-3',
     name: 'Test Case 3',
@@ -59,14 +43,14 @@ self.onmessage = function(e) {
         const clonedArgs = JSON.parse(JSON.stringify(tc.args));
         const actual = targetFn.apply(null, clonedArgs);
         const runtimeMs = Math.max(1, Math.round(performance.now() - start));
-        const passed = Object.is(actual, tc.expected);
+        const passed = JSON.stringify(actual) === JSON.stringify(tc.expected);
 
         return {
           id: tc.id,
           name: tc.name,
           status: passed ? 'passed' : 'failed',
           runtimeMs: runtimeMs,
-          input: JSON.stringify(tc.args[0]),
+          input: JSON.stringify(tc.args.length === 1 ? tc.args[0] : tc.args),
           expectedOutput: JSON.stringify(tc.expected),
           actualOutput: actual === undefined ? 'undefined' : JSON.stringify(actual)
         };
@@ -77,7 +61,7 @@ self.onmessage = function(e) {
           name: tc.name,
           status: 'failed',
           runtimeMs: runtimeMs,
-          input: JSON.stringify(tc.args[0]),
+          input: JSON.stringify(tc.args.length === 1 ? tc.args[0] : tc.args),
           expectedOutput: JSON.stringify(tc.expected),
           errorMessage: runtimeErr && runtimeErr.message ? runtimeErr.message : String(runtimeErr)
         };
@@ -96,10 +80,14 @@ self.onmessage = function(e) {
 
 const EXECUTION_TIMEOUT_MS = 1500
 
+function formatInput(args: unknown[]): string {
+  return JSON.stringify(args.length === 1 ? args[0] : args)
+}
+
 function executeInWorker(
   code: string,
   functionName: string,
-  testCases: LocalTestSpec[],
+  testCases: ChallengeTestCaseSpec[],
 ): Promise<{
   compiled: boolean
   compileError?: string
@@ -140,7 +128,7 @@ function executeInWorker(
           id: tc.id,
           name: tc.name,
           status: 'failed',
-          input: JSON.stringify(tc.args[0]),
+          input: formatInput(tc.args),
           expectedOutput: JSON.stringify(tc.expected),
           errorMessage: 'Time Limit Exceeded (possible infinite loop).',
         })),
@@ -166,7 +154,7 @@ function executeInWorker(
             id: tc.id,
             name: tc.name,
             status: 'failed',
-            input: JSON.stringify(tc.args[0]),
+            input: formatInput(tc.args),
             expectedOutput: JSON.stringify(tc.expected),
             errorMessage: data.compileError ?? 'Compilation failed.',
           })),
@@ -199,10 +187,19 @@ function executeInWorker(
   })
 }
 
+export interface LocalExecutionTarget {
+  functionName?: string
+  testCases?: ChallengeTestCaseSpec[]
+}
+
 export async function runLocalSandboxCode(
   code: string,
+  target?: LocalExecutionTarget,
 ): Promise<RunCodeResponse> {
-  const result = await executeInWorker(code, 'findMax', FIND_MAX_TEST_CASES)
+  const fnName = target?.functionName ?? 'findMax'
+  const cases = target?.testCases ?? DEFAULT_FIND_MAX_CASES
+  const result = await executeInWorker(code, fnName, cases)
+
   return {
     executionId: `local-${Date.now()}`,
     compiled: result.compiled,
@@ -215,8 +212,12 @@ export async function runLocalSandboxCode(
 export async function submitLocalSandboxSolution(
   code: string,
   points: number,
+  target?: LocalExecutionTarget,
 ): Promise<SubmitSolutionResponse> {
-  const result = await executeInWorker(code, 'findMax', FIND_MAX_TEST_CASES)
+  const fnName = target?.functionName ?? 'findMax'
+  const cases = target?.testCases ?? DEFAULT_FIND_MAX_CASES
+  const result = await executeInWorker(code, fnName, cases)
+
   const passedCount = result.testResults.filter(
     (tc) => tc.status === 'passed',
   ).length

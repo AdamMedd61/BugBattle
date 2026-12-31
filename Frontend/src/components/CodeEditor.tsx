@@ -1,16 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import {
-  Check,
-  Code2,
-  Loader2,
-  Moon,
-  Play,
-  Plus,
-  Sun,
-  X,
-} from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Check, Loader2, Moon, Play, Plus, Sun, X } from 'lucide-react'
 import type { EditorFileTab, EditorTheme } from '../types/challenge'
 
 interface CodeEditorProps {
@@ -256,55 +246,46 @@ export function CodeEditor({
   }
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: 0.08 }}
-      className="flex flex-col gap-3.5"
-    >
+    <section className="flex flex-col gap-3">
       {/* Editor Card */}
       <div
-        className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
+        data-editor-card="true"
+        className={`overflow-hidden rounded-xl border transition-colors duration-150 ${
           isLight
-            ? 'border-indigo-200 bg-slate-50 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.3)]'
-            : 'glass-card-purple'
+            ? 'border-zinc-200 bg-white'
+            : 'border-white/[0.07] bg-[#11141B]'
         }`}
       >
         {/* File Tabs + Theme Toggle Bar */}
         <div
           className={`flex items-center justify-between gap-2 border-b px-3 py-2 ${
             isLight
-              ? 'border-slate-200 bg-slate-100/90'
-              : 'border-white/10 bg-[#121536]/85'
+              ? 'border-zinc-200 bg-zinc-50'
+              : 'border-white/[0.07] bg-[#0D1017]'
           }`}
         >
-          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
+          <div className="flex min-w-0 items-center gap-1 overflow-x-auto">
             {files.map((file) => {
               const isActive = file.id === activeFile?.id
               return (
                 <div
                   key={file.id}
-                  className={`group flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`group flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                     isActive
                       ? isLight
-                        ? 'border-violet-300 bg-white text-slate-900 shadow-sm'
-                        : 'border-violet-400/35 bg-[#1B1F4A] text-white shadow-[0_0_12px_rgba(139,92,246,0.2)]'
+                        ? 'bg-white text-zinc-900 ring-1 ring-zinc-200'
+                        : 'bg-white/[0.08] text-zinc-100'
                       : isLight
-                        ? 'border-transparent text-slate-500 hover:bg-white/60 hover:text-slate-800'
-                        : 'border-transparent text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
+                        ? 'text-zinc-500 hover:text-zinc-800'
+                        : 'text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-300'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectFile(file.id)}
-                    className="flex items-center gap-1.5"
+                    className="font-mono-code"
                   >
-                    <Code2
-                      className={`h-3.5 w-3.5 ${
-                        isActive ? 'text-violet-400' : 'text-slate-400'
-                      }`}
-                    />
-                    <span className="font-mono-code">{file.filename}</span>
+                    {file.filename}
                   </button>
 
                   {files.length > 1 && file.id !== 'main-js' && (
@@ -326,10 +307,10 @@ export function CodeEditor({
               onClick={onAddFile}
               title="Add scratch file"
               aria-label="Add new file tab"
-              className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+              className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition ${
                 isLight
-                  ? 'text-slate-500 hover:bg-white hover:text-slate-900'
-                  : 'text-slate-400 hover:bg-white/[0.08] hover:text-white'
+                  ? 'text-zinc-500 hover:bg-zinc-200/70 hover:text-zinc-900'
+                  : 'text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200'
               }`}
             >
               <Plus className="h-3.5 w-3.5" />
@@ -340,10 +321,10 @@ export function CodeEditor({
           <div
             role="group"
             aria-label="Editor Theme"
-            className={`flex shrink-0 items-center gap-1 rounded-lg border p-0.5 ${
+            className={`flex shrink-0 items-center gap-0.5 rounded-md border p-0.5 ${
               isLight
-                ? 'border-slate-200 bg-white'
-                : 'border-white/10 bg-[#0B0E26]/80'
+                ? 'border-zinc-200 bg-white'
+                : 'border-white/[0.08] bg-[#0B0D12]'
             }`}
           >
             <button
@@ -351,10 +332,10 @@ export function CodeEditor({
               onClick={() => onToggleTheme('light')}
               aria-label="Light editor theme"
               aria-pressed={isLight}
-              className={`rounded-md p-1.5 transition ${
+              className={`rounded p-1 transition ${
                 isLight
-                  ? 'bg-amber-100 text-amber-600'
-                  : 'text-slate-300/75 hover:text-amber-300'
+                  ? 'bg-zinc-100 text-zinc-900'
+                  : 'text-zinc-500 hover:text-zinc-200'
               }`}
             >
               <Sun className="h-3.5 w-3.5" />
@@ -364,10 +345,10 @@ export function CodeEditor({
               onClick={() => onToggleTheme('dark')}
               aria-label="Dark editor theme"
               aria-pressed={!isLight}
-              className={`rounded-md p-1.5 transition ${
+              className={`rounded p-1 transition ${
                 !isLight
-                  ? 'bg-violet-500/25 text-indigo-200'
-                  : 'text-slate-400 hover:text-slate-800'
+                  ? 'bg-white/[0.08] text-zinc-100'
+                  : 'text-zinc-400 hover:text-zinc-800'
               }`}
             >
               <Moon className="h-3.5 w-3.5" />
@@ -378,7 +359,7 @@ export function CodeEditor({
         {/* Code Area with Line Numbers + Syntax Highlighting */}
         <div
           className={`relative flex h-[290px] sm:h-[310px] ${
-            isLight ? 'bg-white' : 'bg-[#090C24]/95'
+            isLight ? 'bg-white' : 'bg-[#0B0D12]'
           }`}
         >
           {/* Line Numbers Gutter */}
@@ -387,8 +368,8 @@ export function CodeEditor({
             aria-hidden="true"
             className={`font-mono-code w-11 shrink-0 select-none overflow-hidden border-r py-4 pr-3 text-right text-[13px] leading-[1.65] ${
               isLight
-                ? 'border-slate-200 bg-slate-50 text-slate-400'
-                : 'border-white/[0.06] bg-[#0B0E28] text-slate-500'
+                ? 'border-zinc-200 bg-zinc-50 text-zinc-400'
+                : 'border-white/[0.05] bg-[#0D1017] text-zinc-600'
             }`}
           >
             {lines.map((_, idx) => {
@@ -400,8 +381,8 @@ export function CodeEditor({
                   className={
                     isCurrent
                       ? isLight
-                        ? 'font-semibold text-violet-600'
-                        : 'font-semibold text-violet-300'
+                        ? 'font-medium text-zinc-700'
+                        : 'font-medium text-zinc-300'
                       : undefined
                   }
                 >
@@ -457,7 +438,7 @@ export function CodeEditor({
               autoComplete="off"
               autoCorrect="off"
               className={`font-mono-code relative z-10 h-full w-full resize-none border-0 bg-transparent p-4 text-[13px] leading-[1.65] text-transparent outline-none ${
-                isLight ? 'caret-slate-900' : 'caret-violet-300'
+                isLight ? 'caret-zinc-900' : 'caret-[#7C5CFF]'
               }`}
               style={{ WebkitTextFillColor: 'transparent' }}
             />
@@ -466,21 +447,21 @@ export function CodeEditor({
       </div>
 
       {/* Action Buttons Row: Run & Submit */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
         <button
           type="button"
           disabled={isBusy}
           onClick={onRun}
-          className="neon-run-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-100 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-5"
+          className="btn-secondary inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-5"
         >
           {isRunning ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-violet-300" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-400" />
               <span>Running...</span>
             </>
           ) : (
             <>
-              <Play className="h-4 w-4 fill-slate-200 text-slate-200" />
+              <Play className="h-3.5 w-3.5" />
               <span>Run</span>
             </>
           )}
@@ -490,21 +471,21 @@ export function CodeEditor({
           type="button"
           disabled={isBusy}
           onClick={onSubmit}
-          className="neon-submit-btn inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-7"
+          className="btn-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-7"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-white" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
               <span>Submitting...</span>
             </>
           ) : (
             <>
-              <Check className="h-4 w-4 stroke-[2.6]" />
+              <Check className="h-3.5 w-3.5" />
               <span>Submit</span>
             </>
           )}
         </button>
       </div>
-    </motion.section>
+    </section>
   )
 }

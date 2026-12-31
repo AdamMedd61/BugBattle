@@ -1,5 +1,3 @@
-import { Lightbulb } from 'lucide-react'
-import { motion } from 'framer-motion'
 import type { ChallengeExample } from '../types/challenge'
 
 interface ExamplesCardProps {
@@ -8,42 +6,36 @@ interface ExamplesCardProps {
 
 export function ExamplesCard({ examples }: ExamplesCardProps) {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: 0.06 }}
-      className="glass-card rounded-2xl p-5"
-    >
-      <div className="mb-4 flex items-center gap-2.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
-          <Lightbulb className="h-4 w-4 fill-amber-300/80 text-amber-300" />
-        </span>
-        <h2 className="text-[15px] font-semibold tracking-tight text-white">
-          Examples
-        </h2>
-      </div>
+    <section className="surface-card rounded-xl p-4">
+      <h2 className="mb-3 text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+        Examples
+      </h2>
 
-      <div className="space-y-3.5">
+      <div className="divide-y divide-white/[0.06]">
         {examples.map((example, index) => (
-          <div key={example.id}>
-            {index > 0 && (
-              <div className="mb-3.5 border-t border-white/10" aria-hidden="true" />
-            )}
-            <div className="space-y-1.5 text-[13px]">
+          <div
+            key={example.id}
+            className={index === 0 ? 'pb-3' : 'pt-3 pb-1'}
+          >
+            <div className="space-y-1 text-[13px]">
               <div className="flex items-baseline gap-3">
-                <span className="w-14 shrink-0 text-slate-400">Input:</span>
-                <code className="font-mono-code break-all text-slate-100">
+                <span className="w-14 shrink-0 text-xs text-zinc-500">
+                  Input
+                </span>
+                <code className="font-mono-code break-all text-zinc-200">
                   {example.input}
                 </code>
               </div>
               <div className="flex items-baseline gap-3">
-                <span className="w-14 shrink-0 text-slate-400">Output:</span>
-                <code className="font-mono-code font-medium text-indigo-200">
+                <span className="w-14 shrink-0 text-xs text-zinc-500">
+                  Output
+                </span>
+                <code className="font-mono-code font-medium text-zinc-100">
                   {example.output}
                 </code>
               </div>
               {example.explanation && (
-                <p className="pt-1 text-xs leading-relaxed text-slate-400">
+                <p className="pt-1 text-xs leading-relaxed text-zinc-500">
                   {example.explanation}
                 </p>
               )}
@@ -51,6 +43,6 @@ export function ExamplesCard({ examples }: ExamplesCardProps) {
           </div>
         ))}
       </div>
-    </motion.section>
+    </section>
   )
 }
