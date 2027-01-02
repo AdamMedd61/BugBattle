@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, Bug } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 interface UsernameEntryProps {
   initialUsername?: string
@@ -32,10 +32,12 @@ export function UsernameEntry({
   return (
     <div className="flex flex-1 items-center justify-center py-10">
       <div className="surface-card w-full max-w-sm rounded-xl p-6">
-        <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#161A23] text-[#FACC15]">
-            <Bug className="h-4 w-4" />
-          </div>
+        <div className="mb-5 flex items-center gap-3">
+          <img
+            src="/bugbattle-icon.png"
+            alt="BugBattle logo"
+            className="h-9 w-9 shrink-0 rounded-lg border border-white/[0.08] bg-[#0B0F17] object-cover"
+          />
           <div>
             <h1 className="text-base font-semibold tracking-tight text-zinc-100">
               BugBattle

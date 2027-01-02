@@ -1,4 +1,4 @@
-import { Bug, Swords, X } from 'lucide-react'
+import { Swords, X } from 'lucide-react'
 import type { NavSection } from '../types/challenge'
 
 interface SidebarProps {
@@ -34,9 +34,11 @@ function SidebarContent({
       <div>
         <div className="mb-6 flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#161A23] text-[#FACC15]">
-              <Bug className="h-4 w-4" />
-            </div>
+            <img
+              src="/bugbattle-icon.png"
+              alt="BugBattle logo"
+              className="h-8 w-8 shrink-0 rounded-lg border border-white/[0.08] bg-[#0B0F17] object-cover"
+            />
             <span className="text-[15px] font-semibold tracking-tight text-zinc-100">
               BugBattle
             </span>
