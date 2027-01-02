@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, Code2 } from 'lucide-react'
+import { ArrowRight, Bug } from 'lucide-react'
 
 interface UsernameEntryProps {
   initialUsername?: string
@@ -33,8 +33,8 @@ export function UsernameEntry({
     <div className="flex flex-1 items-center justify-center py-10">
       <div className="surface-card w-full max-w-sm rounded-xl p-6">
         <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7C5CFF]/15 text-[#9B82FF] ring-1 ring-[#7C5CFF]/30">
-            <Code2 className="h-4 w-4" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#161A23] text-[#FACC15]">
+            <Bug className="h-4 w-4" />
           </div>
           <div>
             <h1 className="text-base font-semibold tracking-tight text-zinc-100">

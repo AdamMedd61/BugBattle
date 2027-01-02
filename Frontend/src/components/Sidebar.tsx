@@ -1,4 +1,4 @@
-import { BarChart3, Code2, Settings, Swords, Trophy, X } from 'lucide-react'
+import { Bug, Swords, X } from 'lucide-react'
 import type { NavSection } from '../types/challenge'
 
 interface SidebarProps {
@@ -16,9 +16,6 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'challenges', label: 'Challenges', icon: Swords },
-  { id: 'progress', label: 'My Progress', icon: BarChart3 },
-  { id: 'leaderboard', label: 'Leaderboard', icon: Trophy },
-  { id: 'settings', label: 'Settings', icon: Settings },
 ]
 
 function SidebarContent({
@@ -37,8 +34,8 @@ function SidebarContent({
       <div>
         <div className="mb-6 flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#7C5CFF]/15 text-[#9B82FF] ring-1 ring-[#7C5CFF]/30">
-              <Code2 className="h-4 w-4" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#161A23] text-[#FACC15]">
+              <Bug className="h-4 w-4" />
             </div>
             <span className="text-[15px] font-semibold tracking-tight text-zinc-100">
               BugBattle
